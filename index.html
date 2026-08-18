@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Notarial GNM — Maître Gessika Ngui Mvomo | Conseil, Authentification, Conservation</title>
+<meta name="description" content="Office Notarial de Maître Gessika Ngui Mvomo : conseil juridique, authentification des actes et conservation sécurisée. Prenez rendez-vous avec l'office.">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Libre+Franklin:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* ===== Palette — blanc, beige & or, fidèle au blason de l'office ===== */
+    --encre:       #F1E7C9;   /* sections « accent » — beige doré profond (remplace le noir) */
+    --encre-2:     #EADFB8;   /* dégradé / cartes sur fond accent */
+    --encre-3:     #E3D5A2;   /* le plus soutenu, pour contrastes doux */
+    --papier:      #FDFBF6;   /* page — blanc ivoire */
+    --papier-2:    #F6F1E2;   /* page légèrement plus dorée */
+    --bordeaux:    #8A6B22;   /* bronze / or foncé — accents sur fond clair */
+    --bordeaux-2:  #A5822C;
+    --or:          #C7A344;   /* filet doré / dorure à chaud */
+    --or-clair:    #96741F;   /* or profond — accents sur les sections beige */
+    --ligne:       #E1D2A0;   /* filets de registre sur papier */
+    --texte:       #1B1712;   /* texte sur papier */
+    --texte-doux:  #6E6552;
+    --clair:       #221B10;   /* texte sur les sections « accent » beige */
+    --clair-doux:  #71654A;
+    --clair-fixe:  #F7F1E1;   /* texte clair fixe, réservé aux légendes sur photos assombries */
+    --or-fixe:     #E9D399;   /* or clair fixe, réservé aux légendes sur photos assombries */
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans:  'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:  'IBM Plex Mono', 'Courier New', monospace;
+
+    --container: 1180px;
+    --radius: 3px;
+    --ease: cubic-bezier(.4,0,.2,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--texte);
+    background:var(--papier);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  h1,h2,h3,h4{ font-family:var(--serif); margin:0; font-weight:600; letter-spacing:-0.01em; }
+  p{ margin:0; }
+
+  :focus-visible{ outline:2px solid var(--or); outline-offset:3px; }
+
+  .container{ max-width:var(--container); margin:0 auto; padding:0 28px; }
+  section{ position:relative; }
+
+  /* ---------- Eyebrow / registre labels ---------- */
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--bordeaux); margin-bottom:18px; font-weight:500;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:1px; background:var(--bordeaux); display:inline-block;
+  }
+  .on-dark .eyebrow{ color:var(--or-clair); }
+  .on-dark .eyebrow::before{ background:var(--or-clair); }
+
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,42px); line-height:1.15; }
+  .section-head .lede{ margin-top:16px; color:var(--texte-doux); font-size:17px; max-width:56ch; }
+  .on-dark .section-head .lede{ color:var(--clair-doux); }
+
+  /* ---------- Boutons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 28px; border-radius:var(--radius); font-weight:600; font-size:14.5px;
+    letter-spacing:.02em; border:1px solid transparent; transition:all .25s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-gold{ background:var(--or); color:var(--papier); }
+  .btn-gold:hover{ background:var(--or-clair); transform:translateY(-1px); }
+  .btn-outline-dark{ border-color:rgba(27,23,18,.28); color:var(--clair); }
+  .btn-outline-dark:hover{ border-color:var(--or-clair); color:var(--or-clair); }
+  .btn-outline-light{ border-color:var(--ligne); color:var(--texte); }
+  .btn-outline-light:hover{ background:var(--texte); color:var(--papier); }
+  .btn-bordeaux{ background:var(--bordeaux); color:var(--clair-fixe); }
+  .btn-bordeaux:hover{ background:var(--bordeaux-2); transform:translateY(-1px); }
+
+  /* =========================================================
+     EN-TÊTE
+     ========================================================= */
+  #site-header{
+    position:fixed; inset:0 0 auto 0; z-index:200;
+    background:rgba(253,251,246,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(173,138,61,.3);
+    transition:background .3s var(--ease);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; height:82px; }
+
+  .brand{ display:flex; align-items:center; gap:13px; }
+  /* REMPLACER LE LOGO ICI : bloc monogramme -> remplacer par <img> */
+  .brand-mark-img{ width:50px; height:auto; flex:none; background:transparent; border-radius:0; }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+  .brand-text strong{ font-family:var(--serif); color:var(--clair); font-size:17px; font-weight:600; }
+  .brand-text span{ font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--clair-doux); margin-top:3px; }
+
+  nav.primary-nav{ display:flex; align-items:center; gap:34px; }
+  nav.primary-nav a{
+    font-size:13.5px; letter-spacing:.03em; color:var(--clair-doux); font-weight:500;
+    position:relative; padding:6px 0; transition:color .2s;
+  }
+  nav.primary-nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--or-clair);
+    transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease);
+  }
+  nav.primary-nav a:hover{ color:var(--clair); }
+  nav.primary-nav a:hover::after{ transform:scaleX(1); }
+
+  .header-actions{ display:flex; align-items:center; gap:18px; }
+  .header-actions .btn{ padding:11px 22px; }
+
+  .nav-toggle{
+    display:none; background:none; border:1px solid rgba(27,23,18,.28); border-radius:var(--radius);
+    width:42px; height:42px; align-items:center; justify-content:center;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; display:block; width:18px; height:1.5px; background:var(--clair); position:relative; transition:.25s;
+  }
+  .nav-toggle span::before{ position:absolute; top:-6px; }
+  .nav-toggle span::after{ position:absolute; top:6px; }
+  .nav-toggle.open span{ background:transparent; }
+  .nav-toggle.open span::before{ top:0; transform:rotate(45deg); background:var(--or-clair); }
+  .nav-toggle.open span::after{ top:0; transform:rotate(-45deg); background:var(--or-clair); }
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  #accueil{
+    background:
+      radial-gradient(1100px 620px at 82% -10%, rgba(173,138,61,.16), transparent 60%),
+      linear-gradient(180deg, var(--encre) 0%, var(--encre-3) 100%);
+    color:var(--clair);
+    padding:168px 0 120px;
+    overflow:hidden;
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:center; }
+  .hero-copy h1{
+    font-size:clamp(38px,5.4vw,64px); line-height:1.06; color:var(--clair);
+    font-weight:500;
+  }
+  .hero-copy h1 em{ font-style:italic; color:var(--or-clair); font-weight:400; }
+  .hero-copy .lede{
+    margin-top:26px; font-size:18px; color:var(--clair-doux); max-width:46ch; line-height:1.7;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:38px; flex-wrap:wrap; }
+
+  .hero-stats{ display:flex; gap:34px; margin-top:56px; flex-wrap:wrap; }
+  .hero-stats div{ border-left:1px solid rgba(173,138,61,.4); padding-left:16px; }
+  .hero-stats strong{ display:block; font-family:var(--serif); font-size:26px; color:var(--or-clair); }
+  .hero-stats span{ font-size:12px; color:var(--clair-doux); letter-spacing:.03em; }
+
+  /* Cachet de cire — élément signature */
+  .seal-wrap{ position:relative; display:flex; align-items:center; justify-content:center; }
+  .seal-glow{
+    position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(199,163,68,.28) 0%, rgba(199,163,68,0) 70%);
+    pointer-events:none;
+  }
+  .seal{
+    width:min(320px, 85%); position:relative;
+    animation: seal-in 1.1s var(--ease) both, seal-breathe 7s ease-in-out 1.2s infinite;
+  }
+  @keyframes seal-in{
+    0%{ opacity:0; transform:scale(.7) rotate(-10deg); }
+    100%{ opacity:1; transform:scale(1) rotate(0deg); }
+  }
+  @keyframes seal-breathe{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+  .seal img{ width:100%; height:auto; background:transparent; filter:drop-shadow(0 24px 40px rgba(0,0,0,.55)); }
+
+  /* =========================================================
+     DIAPORAMA — L'étude en images
+     ========================================================= */
+  #etude{ background:var(--papier); padding:120px 0; }
+  .slideshow{
+    position:relative; border-radius:var(--radius); overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(22,35,47,.35);
+    border:1px solid var(--ligne);
+  }
+  .slide-track{ display:flex; transition:transform .7s var(--ease); }
+  .slide{ min-width:100%; position:relative; aspect-ratio:16/8; }
+  /* PHOTO ICI : remplacer .slide-visual par <img src="..." alt="..."> occupant tout l'espace */
+  .slide-visual{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:14px; color:var(--clair-fixe);
+    overflow:hidden;
+  }
+  .slide-visual img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    filter:brightness(.58) saturate(.8);
+  }
+  .slide-visual svg, .slide-visual p{ position:relative; z-index:1; }
+  .slide-visual svg{ width:46px; height:46px; opacity:.55; }
+  .slide-visual p{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-align:center; padding:0 30px; opacity:.75; }
+  .slide-caption{
+    position:absolute; left:0; right:0; bottom:0; padding:26px 34px;
+    background:linear-gradient(0deg, rgba(15,25,34,.82), transparent);
+    display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+  }
+  .slide-caption h3{ color:var(--clair-fixe); font-size:20px; font-weight:500; }
+  .slide-caption span{ font-family:var(--mono); font-size:11px; color:var(--or-fixe); letter-spacing:.08em; text-transform:uppercase; }
+
+  .slide-nav{
+    position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px;
+    border-radius:50%; background:rgba(15,25,34,.55); border:1px solid rgba(247,241,225,.3);
+    display:flex; align-items:center; justify-content:center; color:var(--clair-fixe); z-index:5;
+    transition:.2s;
+  }
+  .slide-nav:hover{ background:var(--bordeaux); border-color:var(--bordeaux); }
+  .slide-prev{ left:20px; } .slide-next{ right:20px; }
+
+  .slide-dots{ display:flex; gap:9px; justify-content:center; margin-top:24px; }
+  .slide-dots button{
+    width:9px; height:9px; border-radius:50%; border:1px solid var(--or); background:transparent; padding:0;
+    transition:.2s;
+  }
+  .slide-dots button.active{ background:var(--or); width:26px; border-radius:5px; }
+
+  /* =========================================================
+     MISSIONS / SERVICES
+     ========================================================= */
+  #missions{ background:var(--papier-2); padding:120px 0; position:relative; }
+  #missions::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:100%;
+    background-image:repeating-linear-gradient(180deg, transparent, transparent 43px, var(--ligne) 44px);
+    opacity:.35; pointer-events:none;
+  }
+  .missions-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--ligne); border:1px solid var(--ligne); position:relative; }
+  .mission-card{
+    background:var(--papier-2); padding:44px 38px; position:relative; border-top:3px solid transparent;
+    transition:border-color .3s, background .3s;
+  }
+  .mission-card:hover{ border-top-color:var(--bordeaux); background:var(--papier); }
+  .mission-index{ font-family:var(--mono); font-size:12px; color:var(--bordeaux); letter-spacing:.1em; }
+  .mission-icon{ width:46px; height:46px; margin:22px 0 20px; color:var(--bordeaux); }
+  .mission-card h3{ font-size:23px; margin-bottom:14px; }
+  .mission-card p{ color:var(--texte-doux); font-size:15px; }
+  .mission-card ul{ margin-top:18px; display:flex; flex-direction:column; gap:9px; }
+  .mission-card li{ font-size:13.5px; color:var(--texte-doux); display:flex; gap:9px; align-items:flex-start; }
+  .mission-card li::before{ content:"—"; color:var(--bordeaux); flex:none; }
+
+  /* =========================================================
+     DOMAINES D'INTERVENTION
+     ========================================================= */
+  #domaines{ background:var(--encre); color:var(--clair); padding:110px 0; }
+  .domaines-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(27,23,18,.12); border:1px solid rgba(27,23,18,.12); margin-top:10px; }
+  .domaine-item{ background:var(--encre); padding:32px 26px; display:flex; flex-direction:column; gap:14px; transition:background .25s; }
+  .domaine-item:hover{ background:var(--encre-2); }
+  .domaine-item svg{ width:28px; height:28px; color:var(--or-clair); }
+  .domaine-item h4{ color:var(--clair); font-size:16.5px; font-weight:500; }
+  .domaine-item p{ font-size:13px; color:var(--clair-doux); }
+
+  /* =========================================================
+     À PROPOS + ÉQUIPE
+     ========================================================= */
+  #apropos{ background:var(--papier); padding:120px 0; }
+  .apropos-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:start; }
+  .apropos-figure{
+    aspect-ratio:4/5; border-radius:var(--radius); background:linear-gradient(160deg, var(--encre-2), var(--encre-3));
+    display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .apropos-figure img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    filter:brightness(.75) saturate(.85);
+  }
+  .apropos-figure svg{ width:64px; height:64px; color:rgba(138,107,34,.45); position:relative; z-index:1; }
+  .apropos-figure::after{
+    content:"Photo du cabinet ou du notaire titulaire";
+    position:absolute; bottom:22px; left:22px; right:22px; font-family:var(--mono); font-size:11px;
+    color:var(--clair-doux); letter-spacing:.04em;
+  }
+  .apropos-text p{ color:var(--texte-doux); margin-bottom:18px; font-size:16px; }
+  .apropos-text p:first-of-type{ font-size:19px; color:var(--texte); font-family:var(--serif); font-weight:400; line-height:1.55; }
+
+  .values{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:44px; }
+  .value{ border-top:1px solid var(--ligne); padding-top:16px; }
+  .value h4{ font-size:15px; margin-bottom:8px; }
+  .value p{ font-size:13.5px; color:var(--texte-doux); }
+
+  .team{ margin-top:100px; }
+  .team-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:20px; }
+  .team-card{ text-align:left; }
+  .team-photo{
+    aspect-ratio:1; border-radius:var(--radius); background:var(--encre-2);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px; position:relative; overflow:hidden;
+  }
+  .team-photo img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    filter:brightness(.75) saturate(.9);
+  }
+  .team-photo svg{ width:38px; height:38px; color:var(--or-clair); opacity:.7; position:relative; z-index:1; }
+  .team-card h4{ font-size:16.5px; font-weight:600; }
+  .team-card span{ display:block; font-family:var(--mono); font-size:11px; color:var(--bordeaux); letter-spacing:.06em; text-transform:uppercase; margin:6px 0 10px; }
+  .team-card p{ font-size:13.5px; color:var(--texte-doux); }
+
+  /* =========================================================
+     TÉMOIGNAGES
+     ========================================================= */
+  #avis{ background:var(--papier-2); padding:110px 0; }
+  .avis-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .avis-card{ background:var(--papier); border:1px solid var(--ligne); padding:32px; border-radius:var(--radius); position:relative; }
+  .avis-quote-mark{ font-family:var(--serif); font-size:52px; color:var(--or); line-height:1; opacity:.5; }
+  .avis-card p.quote{ font-size:15px; color:var(--texte); margin:14px 0 22px; line-height:1.7; }
+  .avis-author{ display:flex; align-items:center; gap:12px; }
+  .avis-avatar{ width:38px; height:38px; border-radius:50%; background:var(--encre); border:1px solid var(--ligne); flex:none; }
+  .avis-author strong{ font-size:14px; display:block; }
+  .avis-author span{ font-size:12px; color:var(--texte-doux); }
+
+  /* =========================================================
+     FAQ
+     ========================================================= */
+  #faq{ background:var(--papier); padding:110px 0; }
+  .faq-list{ border-top:1px solid var(--ligne); }
+  .faq-item{ border-bottom:1px solid var(--ligne); }
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; padding:26px 4px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    font-family:var(--serif); font-size:18px; color:var(--texte); font-weight:500;
+  }
+  .faq-q .plus{ flex:none; width:22px; height:22px; position:relative; }
+  .faq-q .plus::before, .faq-q .plus::after{
+    content:""; position:absolute; background:var(--bordeaux); top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .faq-q .plus::before{ width:14px; height:1.5px; }
+  .faq-q .plus::after{ width:1.5px; height:14px; transition:transform .25s var(--ease); }
+  .faq-item.open .faq-q .plus::after{ transform:translate(-50%,-50%) rotate(90deg) scaleY(0); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+  .faq-a p{ padding:0 4px 26px; color:var(--texte-doux); font-size:15px; max-width:70ch; }
+
+  /* =========================================================
+     CONTACT
+     ========================================================= */
+  #contact{
+    background:linear-gradient(180deg, var(--encre) 0%, var(--encre-3) 100%);
+    color:var(--clair); padding:120px 0 90px; position:relative; overflow:hidden;
+  }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+  .contact-info-list{ display:flex; flex-direction:column; gap:26px; margin-top:36px; }
+  .contact-info-item{ display:flex; gap:16px; align-items:flex-start; }
+  .contact-info-item svg{ width:22px; height:22px; color:var(--or-clair); flex:none; margin-top:2px; }
+  .contact-info-item strong{ display:block; font-size:14.5px; color:var(--clair); margin-bottom:3px; }
+  .contact-info-item span, .contact-info-item a{ font-size:14.5px; color:var(--clair-doux); }
+  .contact-info-item a:hover{ color:var(--or-clair); }
+
+  .hours-table{ margin-top:34px; width:100%; border-collapse:collapse; font-size:14px; }
+  .hours-table td{ padding:8px 0; border-bottom:1px solid rgba(27,23,18,.1); color:var(--clair-doux); }
+  .hours-table td:last-child{ text-align:right; color:var(--clair); font-family:var(--mono); font-size:12.5px; }
+
+  .contact-form{ background:rgba(255,255,255,.55); border:1px solid rgba(27,23,18,.14); border-radius:var(--radius); padding:38px; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--clair-doux); margin-bottom:8px; font-family:var(--mono); }
+  .field input, .field select, .field textarea{
+    width:100%; background:#FFFFFF; border:1px solid var(--ligne); border-radius:var(--radius);
+    padding:13px 14px; color:var(--texte); font-family:var(--sans); font-size:14.5px;
+  }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--or); }
+  .form-note{ font-size:12.5px; color:var(--clair-doux); margin-top:14px; }
+  .form-success{ display:none; background:rgba(173,138,61,.15); border:1px solid var(--or); padding:14px 16px; border-radius:var(--radius); font-size:13.5px; margin-top:16px; color:var(--or-clair); }
+  .form-success.show{ display:block; }
+
+  .contact-seal{ position:absolute; right:-60px; bottom:-60px; width:260px; opacity:.22; pointer-events:none; }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  footer{ background:var(--encre-3); color:var(--clair-doux); padding:60px 0 28px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:44px; border-bottom:1px solid rgba(27,23,18,.1); }
+  .footer-brand p{ font-size:13.5px; margin-top:16px; max-width:34ch; line-height:1.7; }
+  .footer-col h5{ font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--clair); margin-bottom:16px; }
+  .footer-col ul{ display:flex; flex-direction:column; gap:11px; }
+  .footer-col a{ font-size:13.5px; transition:color .2s; }
+  .footer-col a:hover{ color:var(--or-clair); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; flex-wrap:wrap; gap:14px; }
+  .footer-bottom span{ font-size:12.5px; }
+  .footer-legal{ display:flex; gap:22px; flex-wrap:wrap; }
+  .footer-legal a{ font-size:12.5px; }
+  .footer-legal a:hover{ color:var(--or-clair); }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width:1000px){
+    nav.primary-nav{ display:none; }
+    .header-actions .btn-outline-dark{ display:none; }
+    .nav-toggle{ display:flex; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .seal-wrap{ order:-1; }
+    .seal{ width:220px; margin:0 auto; }
+    .missions-grid{ grid-template-columns:1fr; }
+    .domaines-grid{ grid-template-columns:repeat(2,1fr); }
+    .apropos-grid{ grid-template-columns:1fr; }
+    .team-grid{ grid-template-columns:repeat(2,1fr); }
+    .avis-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; gap:50px; }
+    .form-row{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    .header-inner{ height:70px; }
+    #accueil{ padding:130px 0 90px; }
+    .hero-actions .btn{ width:100%; }
+    .hero-stats{ gap:22px; }
+    .domaines-grid{ grid-template-columns:1fr; }
+    .team-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; gap:32px; }
+    .slide-caption h3{ font-size:16px; }
+    .missions-grid{ border:none; }
+    .values{ grid-template-columns:1fr; }
+  }
+
+  /* Mobile nav drawer */
+  .mobile-nav{
+    position:fixed; inset:82px 0 0 0; background:var(--encre); z-index:190;
+    padding:34px 28px; display:flex; flex-direction:column; gap:6px;
+    transform:translateY(-8px); opacity:0; pointer-events:none; transition:.25s var(--ease);
+  }
+  .mobile-nav.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+  .mobile-nav a{ padding:16px 4px; border-bottom:1px solid rgba(27,23,18,.1); font-size:16px; color:var(--clair); font-family:var(--serif); }
+  .mobile-nav .btn{ margin-top:22px; }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     EN-TÊTE
+     ========================================================= -->
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="#accueil" class="brand">
+      <img src="logo-rbg.png" alt="Logo Office Notarial Maître Gessika Ngui Mvomo" class="brand-mark-img">
+      <div class="brand-text">
+        <strong>Office Notarial GNM</strong>
+        <span>Maître Gessika Ngui Mvomo</span>
+      </div>
+    </a>
+
+    <nav class="primary-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#etude">L'étude</a>
+      <a href="#missions">Missions</a>
+      <a href="#domaines">Domaines</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="+24166910408" class="btn btn-outline-dark">+24166910408</a>
+      <a href="#contact" class="btn btn-gold">Prendre rendez-vous</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#accueil">Accueil</a>
+    <a href="#etude">L'étude</a>
+    <a href="#missions">Missions</a>
+    <a href="#domaines">Domaines</a>
+    <a href="#apropos">À propos</a>
+    <a href="#avis">Avis</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-gold">Prendre rendez-vous</a>
+  </div>
+</header>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section id="accueil">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal in">
+      <div class="eyebrow">Acte n° 01 — Bienvenue</div>
+      <h1>L'authenticité au service de <em>vos projets de vie</em></h1>
+      <p class="lede">
+        Notre étude accompagne particuliers, familles et entreprises dans leurs actes juridiques
+        les plus importants : conseil, authentification et conservation, avec la même exigence
+        depuis notre création.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">Prendre rendez-vous</a>
+        <a href="#missions" class="btn btn-outline-dark">Découvrir nos missions</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>10+</strong><span>ans d'expérience</span></div>
+        <div><strong>500+</strong><span>actes établis</span></div>
+        <div><strong>3</strong><span>missions au service des clients</span></div>
+      </div>
+    </div>
+
+    <div class="seal-wrap reveal in">
+      <div class="seal-glow" aria-hidden="true"></div>
+      <div class="seal">
+        <img src="logo-rbg.png" alt="Blason de l'Office Notarial Maître Gessika Ngui Mvomo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DIAPORAMA — L'ÉTUDE EN IMAGES
+     ========================================================= -->
+<section id="etude">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">L'étude</div>
+      <h2>Un notaire, une exigence constante de sécurité juridique.</h2>
+      <p class="lede">L'Office Notarial GNM accompagne particuliers, familles et entreprises dans la préparation, l'authentification et la conservation de leurs actes. Une approche qui allie rigueur, confidentialité et disponibilité.</p>
+    </div>
+
+    <div class="slideshow reveal" id="slideshow">
+      <div class="slide-track" id="slideTrack">
+
+        <!-- PHOTO ICI : remplacez chaque .slide-visual par une balise <img> (position:absolute; inset:0; object-fit:cover;) -->
+        <div class="slide">
+          <div class="slide-visual" style="background:linear-gradient(135deg,#221d13,#0f0d0a);">
+            <img src="img1.jpeg" >
+          </div>
+          <div class="slide-caption">
+            
+            <span>01 / 04</span>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-visual" style="background:linear-gradient(135deg,#2b2417,#15120c);">
+            <img src="img2.jpeg" >
+            
+          </div>
+          <div class="slide-caption">
+            
+            <span>02 / 04</span>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-visual" style="background:linear-gradient(135deg,#241f14,#110f0b);">
+            <img src="img3.jpeg" >
+            
+            
+          </div>
+          <div class="slide-caption">
+            
+            <span>03 / 04</span>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-visual" style="background:linear-gradient(135deg,#2e2717,#130f0a);">
+            <img src="img4.jpeg">
+            
+            
+          </div>
+          <div class="slide-caption">
+            
+            <span>04 / 04</span>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="slide-nav slide-prev" id="slidePrev" aria-label="Photo précédente">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="slide-nav slide-next" id="slideNext" aria-label="Photo suivante">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="slide-dots" id="slideDots"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MISSIONS / SERVICES : CONSEIL — AUTHENTIFICATION — CONSERVATION
+     ========================================================= -->
+<section id="missions">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Nos missions</div>
+      <h2>Trois piliers, un même engagement</h2>
+      <p class="lede">En tant qu'officiers publics, nous exerçons trois missions indissociables au service de la sécurité juridique de nos clients.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding:0;">
+    <div class="missions-grid reveal">
+      <div class="mission-card">
+        <div class="mission-index">Acte I</div>
+        <div class="mission-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v18M5 8l7-5 7 5M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
+        </div>
+        <h3>Conseil</h3>
+        <p>Nous analysons votre situation personnelle, familiale ou professionnelle afin de vous proposer la solution juridique et fiscale la plus adaptée, en toute impartialité.</p>
+        <ul>
+          <li>Conseil en droit de la famille et des successions</li>
+          <li>Optimisation patrimoniale et fiscale</li>
+          <li>Accompagnement des projets immobiliers</li>
+          <li>Conseil aux entreprises et sociétés</li>
+        </ul>
+      </div>
+
+      <div class="mission-card">
+        <div class="mission-index">Acte II</div>
+        <div class="mission-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3L16 10"/></svg>
+        </div>
+        <h3>Authentification</h3>
+        <p>En tant qu'officiers publics ministériels, nous conférons à vos actes une force probante et une date certaine, opposables à tous.</p>
+        <ul>
+          <li>Rédaction et réception des actes authentiques</li>
+          <li>Vérification de l'identité et de la capacité des parties</li>
+          <li>Contrôle de la légalité des actes</li>
+          <li>Apposition du sceau et de la formule exécutoire</li>
+        </ul>
+      </div>
+
+      <div class="mission-card">
+        <div class="mission-index">Acte III</div>
+        <div class="mission-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 7l8-4 8 4v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Conservation</h3>
+        <p>Vos actes sont conservés en minute pendant 75 à 100 ans dans nos archives sécurisées, garantissant leur accessibilité et leur intégrité dans le temps.</p>
+        <ul>
+          <li>Archivage physique et numérique sécurisé</li>
+          <li>Délivrance de copies authentiques et expéditions</li>
+          <li>Confidentialité et secret professionnel</li>
+          <li>Transmission aux archives notariales centrales</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DOMAINES D'INTERVENTION
+     ========================================================= -->
+<section id="domaines">
+  <div class="container">
+    <div class="section-head on-dark reveal">
+      <div class="eyebrow">Domaines d'intervention</div>
+      <h2>Un accompagnement à chaque étape de votre vie</h2>
+    </div>
+  </div>
+
+  <div class="container" style="padding:0;">
+    <div class="domaines-grid reveal">
+      <div class="domaine-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <h4>Immobilier</h4>
+        <p>Achat, vente, prêt, copropriété, bail rural ou commercial.</p>
+      </div>
+      <div class="domaine-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5 8.7 5 10.6 6.2 12 8c1.4-1.8 3.3-3 5.5-3 3.5 0 6 3.5 4 7.5C19 16.65 12 21 12 21z"/></svg>
+        <h4>Famille</h4>
+        <p>Mariage, PACS, divorce, tutelle, protection des majeurs.</p>
+      </div>
+      <div class="domaine-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 7l8-4 8 4v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/></svg>
+        <h4>Successions</h4>
+        <p>Règlement de succession, donations, testaments, legs.</p>
+      </div>
+      <div class="domaine-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="9" width="7" height="12"/><rect x="14" y="4" width="7" height="17"/><path d="M3 9l4-5h13"/></svg>
+        <h4>Entreprises</h4>
+        <p>Création, cession, transmission et restructuration de société.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     À PROPOS
+     ========================================================= -->
+
+<!-- =========================================================
+     FAQ
+     ========================================================= -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Questions fréquentes</div>
+      <h2>Tout ce qu'il faut savoir avant votre visite</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q"><span>Qu'est-ce qu'un acte authentique ?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Un acte authentique est un document rédigé et reçu par un notaire, officier public. Il possède une force probante renforcée et, selon les cas, une force exécutoire, contrairement à un acte sous seing privé.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Dois-je prendre rendez-vous avant de venir ?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Oui, nous recevons uniquement sur rendez-vous afin de vous garantir un accueil personnalisé et une disponibilité adaptée à votre dossier. Vous pouvez réserver un créneau via le formulaire ci-dessous ou par téléphone.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Quels documents dois-je apporter ?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Les pièces demandées varient selon la nature de votre dossier (pièce d'identité, livret de famille, titre de propriété, etc.). Notre équipe vous communiquera la liste précise lors de la prise de rendez-vous.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Les honoraires du notaire sont-ils réglementés ?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Une partie des émoluments notariaux est fixée par la réglementation en vigueur. D'autres prestations de conseil peuvent faire l'objet d'honoraires libres, toujours communiqués avant l'engagement de la mission.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Puis-je consulter l'étude à distance ?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Certains rendez-vous préliminaires peuvent être organisés par téléphone ou visioconférence. La signature de l'acte authentique peut également être réalisée à distance dans les cas prévus par la loi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT
+     ========================================================= -->
+<section id="contact">
+  <img class="contact-seal" src="assets/logo-gnm.png" alt="" aria-hidden="true">
+
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2 style="font-size:clamp(26px,3.2vw,38px); color:var(--clair);">Prenons rendez-vous</h2>
+      <p class="lede" style="color:var(--clair-doux); margin-top:16px;">Notre équipe se tient à votre disposition pour répondre à toutes vos questions et organiser votre venue à l'étude.</p>
+
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong>Adresse</strong><span>Batterie 4(Ruelle a proximité de Paul),Residence NKOVE, BP 2022 - Libreville(GA)</span></div>
+        </div>
+        <div class="contact-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg>
+          <div><strong>Téléphone</strong><a href="tel:+24166910408">+241 66 91 04 08 / +241 77 16 16 72</a></div>
+        </div>
+        <div class="contact-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+          <div><strong>E-mail</strong><a href="mailto:etudenotarialgessikanguimvomo@gmail.com">etudenotarialgessikanguimvomo@gmail.com</a></div>
+        </div>
+      </div>
+
+      <table class="hours-table">
+        <tbody>
+          <tr><td>Lundi – Vendredi</td><td>7h30 - 15h30</td></tr>
+          <tr><td>Samedi</td><td>Sur rendez-vous</td></tr>
+          <tr><td>Dimanche</td><td>Fermé</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="nom" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" name="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="sujet">Nature de votre demande</label>
+        <select id="sujet" name="sujet">
+          <option>Conseil</option>
+          <option>Authentification d'un acte</option>
+          <option>Conservation / copie d'acte</option>
+          <option>Autre demande</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Décrivez brièvement votre demande..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-bordeaux" style="width:100%;">Envoyer ma demande</button>
+      <p class="form-note">
+        Champs marqués requis. En envoyant ce formulaire, vous acceptez d'être recontacté par notre étude.
+        <!-- Connectez ce formulaire à votre service d'envoi (Formspree, back-end, etc.) ou remplacez par un lien mailto. -->
+      </p>
+      <div class="form-success" id="formSuccess">Votre message a bien été préparé. Pensez à connecter ce formulaire à votre messagerie ou à votre service d'envoi.</div>
+    </form>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo-rbg.png" alt="Logo Office Notarial GNM" style="width:56px; margin-bottom:14px;">
+        <div class="brand-text">
+          <strong style="color:var(--clair); font-family:var(--serif); font-size:18px;">Office Notarial GNM</strong>
+        </div>
+        <p>Maître Gessika Ngui Mvomo — conseil, authentification et conservation, au service de vos projets.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#etude">L'étude</a></li>
+          <li><a href="#missions">Missions</a></li>
+          <li><a href="#domaines">Domaines</a></li>
+          <li><a href="#apropos">À propos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Ressources</h5>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Suivez l'étude</h5>
+        <ul>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Office Notarial GNM — Maître Gessika Ngui Mvomo — Tous droits réservés.</span>
+      <div class="footer-legal">
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- En-tête : menu mobile ----------
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  document.querySelectorAll('.mobile-nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ---------- Diaporama ----------
+  const track = document.getElementById('slideTrack');
+  const slides = Array.from(track.children);
+  const dotsWrap = document.getElementById('slideDots');
+  let current = 0;
+  let autoplayId;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.setAttribute('aria-label', 'Aller à la photo ' + (i + 1));
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function goTo(index){
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  function next(){ goTo(current + 1); }
+  function prev(){ goTo(current - 1); }
+
+  document.getElementById('slideNext').addEventListener('click', () => { next(); resetAutoplay(); });
+  document.getElementById('slidePrev').addEventListener('click', () => { prev(); resetAutoplay(); });
+
+  function startAutoplay(){ autoplayId = setInterval(next, 5500); }
+  function resetAutoplay(){ clearInterval(autoplayId); startAutoplay(); }
+  startAutoplay();
+
+  // Swipe tactile
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, {passive:true});
+  track.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 40){ diff > 0 ? prev() : next(); resetAutoplay(); }
+  }, {passive:true});
+
+  // ---------- FAQ accordéon ----------
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---------- Formulaire de contact ----------
+  const form = document.getElementById('contactForm');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  const nom = document.getElementById('nom').value;
+  const tel = document.getElementById('tel').value;
+  const email = document.getElementById('email').value;
+  const sujet = document.getElementById('sujet').value;
+  const message = document.getElementById('message').value;
+
+  const destinataire = 'epongojoseph55@gmail.com'; // remplacez par votre e-mail
+  const objet = `Demande de rendez-vous — ${sujet}`;
+  const corps =
+`Nom : ${nom}
+Téléphone : ${tel}
+E-mail : ${email}
+Nature de la demande : ${sujet}
+
+Message :
+${message}`;
+
+  window.location.href =
+    `mailto:${destinataire}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+});
+
+  // ---------- Révélation au scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---------- En-tête au scroll ----------
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 40 ? '0 10px 30px rgba(0,0,0,.25)' : 'none';
+  });
+</script>
+
+</body>
+</html>
