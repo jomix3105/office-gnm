@@ -111,7 +111,7 @@
     border-bottom:1px solid rgba(173,138,61,.3);
     transition:background .3s var(--ease);
   }
-  .header-inner{ display:flex; align-items:center; justify-content:space-between; height:82px; }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; min-height:82px; padding:10px 0; }
 
   .brand{ display:flex; align-items:center; gap:13px; }
   /* REMPLACER LE LOGO ICI : bloc monogramme -> remplacer par <img> */
@@ -321,18 +321,7 @@
   .team-card span{ display:block; font-family:var(--mono); font-size:11px; color:var(--bordeaux); letter-spacing:.06em; text-transform:uppercase; margin:6px 0 10px; }
   .team-card p{ font-size:13.5px; color:var(--texte-doux); }
 
-  /* =========================================================
-     TÉMOIGNAGES
-     ========================================================= */
-  #avis{ background:var(--papier-2); padding:110px 0; }
-  .avis-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
-  .avis-card{ background:var(--papier); border:1px solid var(--ligne); padding:32px; border-radius:var(--radius); position:relative; }
-  .avis-quote-mark{ font-family:var(--serif); font-size:52px; color:var(--or); line-height:1; opacity:.5; }
-  .avis-card p.quote{ font-size:15px; color:var(--texte); margin:14px 0 22px; line-height:1.7; }
-  .avis-author{ display:flex; align-items:center; gap:12px; }
-  .avis-avatar{ width:38px; height:38px; border-radius:50%; background:var(--encre); border:1px solid var(--ligne); flex:none; }
-  .avis-author strong{ font-size:14px; display:block; }
-  .avis-author span{ font-size:12px; color:var(--texte-doux); }
+  /* 
 
   /* =========================================================
      FAQ
@@ -433,7 +422,7 @@
     .footer-grid{ grid-template-columns:1fr 1fr; }
   }
   @media (max-width:640px){
-    .header-inner{ height:70px; }
+    .header-inner{ min-height:70px; height:auto; padding:10px 0; }
     #accueil{ padding:130px 0 90px; }
     .hero-actions .btn{ width:100%; }
     .hero-stats{ gap:22px; }
@@ -444,6 +433,11 @@
     .missions-grid{ border:none; }
     .values{ grid-template-columns:1fr; }
   }
+
+  @media (max-width:480px){
+  .brand-text strong{ font-size:14px; line-height:1.2; }
+  .brand-text span{ font-size:9px; letter-spacing:.08em; }
+}
 
   /* Mobile nav drawer */
   .mobile-nav{
@@ -850,8 +844,8 @@
       <div class="footer-col">
         <h5>Suivez l'étude</h5>
         <ul>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="#">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/maître-gessika-ngui-mvomo-b240a040a?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/share/1Beo1xno3Z/">Facebook</a></li>
         </ul>
       </div>
     </div>
